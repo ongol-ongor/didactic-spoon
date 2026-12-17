@@ -463,6 +463,22 @@ dialog{border:1px solid var(--line);border-radius:15px;color:var(--ink);padding:
 .expansion-other{background:#f3f7ff;border:1px solid #a6bee1;box-shadow:0 5px 18px #264e7b0b}
 .expansion-other>span,.expansion-other p{color:#5a7298}
 .expansion-other h3{color:#294b78}
+
+/* Page 21: QR access on the left and five selected accounts on the right. */
+.site-access-with-accounts{display:grid;grid-template-columns:450px minmax(0,1fr);gap:78px;max-width:1310px;margin:0 auto;align-items:center}
+.site-access-qr-column{display:flex;flex-direction:column;align-items:center}
+.site-account-panel{align-self:center;padding-bottom:16px}
+.site-account-panel>h3{font-size:35px;letter-spacing:-1.3px}
+.site-account-panel>p{font-size:23px;color:var(--muted);margin-top:12px}
+.site-account-table{width:100%;border-collapse:separate;border-spacing:0;margin-top:29px;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:22px;text-align:left}
+.site-account-table th{background:var(--ink);color:white;font-size:20px;font-weight:650;padding:18px 20px;white-space:nowrap}
+.site-account-table td{padding:21px 20px;line-height:1.5;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.site-account-table tbody tr:nth-child(even){background:var(--light)}
+.site-account-table tbody tr:last-child td{border-bottom:0}
+.site-account-table td:first-child{font-weight:650;font-size:21px}
+.site-account-table td:last-child{color:#b85b24;font-weight:750;letter-spacing:.04em}
+.site-account-hint{font-size:17px;color:var(--muted);margin-top:18px}
+@media(max-width:800px) and (orientation:portrait){.site-access-with-accounts{display:flex;gap:35px;align-items:stretch}.site-access-qr-column{width:100%}.site-account-panel{width:100%;padding-bottom:0}.site-account-panel>h3{font-size:27px}.site-account-panel>p{font-size:18px}.site-account-table{font-size:15px;margin-top:22px}.site-account-table th{font-size:14px;padding:13px 10px}.site-account-table td{padding:16px 10px}.site-account-table td:first-child{font-size:14px;white-space:normal}.site-account-hint{font-size:13px;line-height:1.7}}
 </style></head>
 <body>
 <div class="deck-shell">
@@ -717,7 +733,34 @@ const SLIDES=[
     "title": "사이트 접속하기",
     "sub": "행정사 QR코드 · 휴대전화로 스캔하거나 아래 버튼으로 접속",
     "url": "https://haengjeonsa.vercel.app/",
-    "note": "행정사 사이트에 직접 접속할 수 있는 페이지입니다. 휴대전화 카메라로 QR코드를 스캔하거나 아래 사이트 접속 버튼을 누르면 행정사 사이트가 열립니다."
+    "note": "행정사 사이트에 직접 접속할 수 있는 페이지입니다. 휴대전화 카메라로 QR코드를 스캔하거나 아래 사이트 접속 버튼을 누르면 행정사 사이트가 열립니다.",
+    "accounts": [
+      {
+        "name": "새내기 카피바라",
+        "id": "202690036",
+        "password": "070101"
+      },
+      {
+        "name": "렌즈 든 기린",
+        "id": "202690034",
+        "password": "070909"
+      },
+      {
+        "name": "새로 온 병아리",
+        "id": "202690033",
+        "password": "070707"
+      },
+      {
+        "name": "첫 학기 쿼카",
+        "id": "202690035",
+        "password": "071212"
+      },
+      {
+        "name": "말 잇는 제비",
+        "id": "202690031",
+        "password": "050101"
+      }
+    ]
   },
   {
     "s": 8,
@@ -845,7 +888,7 @@ case 'profile':return `<div class="profile-layout"><div class="profile-intro"><s
 case 'recommend':return `<div class="ai-animation"><div class="ai-sequence">${[['후보 선별','같은 공모전에 관심 있는 학생'],['상호보완 탐색','강점 · 성격 · 활동 가능 시간'],['추천 결과','최대 5명 + 각각의 추천 이유']].map(([a,b],i)=>`<div class="ai-sequence-step ai-sequence-${i+1}"><b>${i+1}</b><div><h3>${a}</h3><p>${b}</p></div></div>`).join('')}</div><div class="ai-pictogram-scene"><article class="ai-input-person"><span class="ai-person-label">나</span><svg viewBox="0 0 120 115" role="img" aria-label="자료조사와 보고서 작성이 강점인 나"><circle cx="60" cy="31" r="23" fill="#172c55"/><path d="M15 112V91a45 45 0 0 1 90 0v21" fill="#172c55"/><rect x="73" y="68" width="36" height="44" rx="4" fill="#fff" stroke="#607fa5" stroke-width="3"/><path d="M81 80h19m-19 9h19m-19 9h13" stroke="#607fa5" stroke-width="3"/></svg><h3>자료조사 · 보고서 작성</h3><p>내가 잘하는 역할</p></article><div class="ai-signal signal-input"><i></i><i></i><i></i></div><div class="ai-engine"><div class="ai-candidate-pool" aria-label="관심 공모전이 같은 학생 후보 선별"><span>같은 공모전</span><div>${svgIcon('people')}${svgIcon('people')}${svgIcon('people')}</div></div><svg class="ai-robot" viewBox="0 0 200 160" role="img" aria-label="학생의 강점과 특성을 비교하는 AI"><path d="M100 27V11" stroke="#172c55" stroke-width="6"/><circle class="robot-antenna" cx="100" cy="9" r="7" fill="#ed7b35"/><rect x="31" y="29" width="138" height="105" rx="25" fill="#edf2f8" stroke="#172c55" stroke-width="6"/><rect x="16" y="62" width="15" height="38" rx="6" fill="#172c55"/><rect x="169" y="62" width="15" height="38" rx="6" fill="#172c55"/><g class="robot-eyes"><circle cx="73" cy="75" r="10" fill="#172c55"/><circle cx="127" cy="75" r="10" fill="#172c55"/></g><path d="M74 107q26 17 52 0" fill="none" stroke="#ed7b35" stroke-width="5" stroke-linecap="round"/></svg><div class="ai-scan-status"><span>강점</span><span>성격</span><span>가능 시간</span></div></div><div class="ai-signal signal-result"><i></i><i></i><i></i></div><article class="ai-result-person"><span class="ai-person-label">AI 추천 학생</span><svg viewBox="0 0 120 115" role="img" aria-label="발표와 디자인이 강점인 추천 학생"><circle cx="60" cy="31" r="23" fill="#ed7b35"/><path d="M15 112V91a45 45 0 0 1 90 0v21" fill="#ed7b35"/><path d="M94 63v35m-13-24h27v18H81z" fill="#fff" stroke="#172c55" stroke-width="3"/><path d="m87 86 5-7 5 5 5-6" fill="none" stroke="#172c55" stroke-width="2"/></svg><h3>발표 · 디자인</h3><p>나의 부족한 역할 보완</p></article></div><div class="ai-example-outcome"><span>추천 이유</span><strong>자료조사·보고서 작성 강점 + 발표·디자인 강점</strong><b>상호보완</b></div><button class="replay-ai" type="button" data-replay-ai>애니메이션 다시 보기</button></div>`;
 case 'communication':return `<div class="communication-grid">${card('채팅','활동 일정 조율<br>역할 분담 논의','chat')}${card('팀 구성','상대 프로필 확인<br>상호 동의로 팀 확정','people')}${card('상호평가','활동 종료 후 평가<br>협업 온도 반영','chart')}</div><div class="journey-ribbon"><span>탐색</span><i></i><span>소통</span><i></i><span>협업</span><i></i><span>평가</span></div>`;
 case 'demo':return `<div class="demo-rail">${label('07 · 최종 프로그램 시연')}<div class="demo-index">${String(s.step).padStart(2,'0')}<span>/ 04</span></div><h1>${s.title}</h1><p>${br(s.sub)}</p><ol class="demo-stations">${['로그인','개인정보 동의','프로필 생성','프로필 작성'].map((t,i)=>`<li class="${i+1===s.step?'active':''}"><i></i>${t}</li>`).join('')}</ol><span class="zoom-hint">사진 클릭 · 원본 확대</span></div><button class="demo-image" data-image="${s.image}" aria-label="${s.title} 원본 사진 확대"><img src="${asset(s.image)}" alt="${s.title} · 사용자가 제공한 시연 원본"></button>`;
-case 'access':return `<div class="site-access"><div class="site-qr-card"><div class="site-qr-label">행정<span>사</span> QR코드</div><img src="${asset('siteqr')}" alt="행정사 사이트 접속 QR코드 · https://haengjeonsa.vercel.app/"></div><a class="site-access-button" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">행정사 사이트 접속하기</a><p class="site-access-url">haengjeonsa.vercel.app</p></div>`;
+case 'access':return `<div class="site-access site-access-with-accounts"><div class="site-access-qr-column"><div class="site-qr-card"><div class="site-qr-label">행정<span>사</span> QR코드</div><img src="${asset('siteqr')}" alt="행정사 사이트 접속 QR코드 · https://haengjeonsa.vercel.app/"></div><a class="site-access-button" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">행정사 사이트 접속하기</a><p class="site-access-url">haengjeonsa.vercel.app</p></div><div class="site-account-panel"><h3>접속 계정</h3><p>아래 계정 중 하나로 로그인</p><table class="site-account-table"><thead><tr><th scope="col">닉네임</th><th scope="col">학번</th><th scope="col">비밀번호</th></tr></thead><tbody>${(s.accounts||[]).map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.id)}</td><td>${esc(a.password)}</td></tr>`).join('')}</tbody></table><div class="site-account-hint">학번과 비밀번호를 그대로 입력해 주세요.</div></div></div>`;
 case 'demoFlow':return `<div class="demo-flow">${[['장바구니','관심 공모전 저장'],['AI 추천','적합한 팀원 탐색'],['프로필·채팅','대화 후 상호 동의'],['팀 구성','활동 시작'],['상호평가','협업 온도 반영']].map(([a,b],i)=>`<article><span>${String(i+1).padStart(2,'0')}</span><h3>${a}</h3><p>${b}</p></article>`).join('')}</div><div class="flow-caption">하나의 플랫폼에서 이어지는 전체 활동 과정</div>`;
 case 'tests':return `<div class="quest-tests">${[['AI 팀원 매칭','가입부터 추천·팀 확정까지','match'],['협업 온도','상호평가 이후 협업 온도 상승','chart'],['채팅','채팅방 내 메시지 공유','chat']].map(([a,b,c],i)=>`<article class="quest-card quest-${i+1}"><div class="quest-top"><span>작동 점검 ${String(i+1).padStart(2,'0')}</span><div class="quest-check">${svgIcon('check')}</div></div>${svgIcon(c)}<h3>${a}</h3><p>${b}</p><div class="quest-progress"><i></i></div><div class="quest-complete">정상 작동 여부 확인 완료</div></article>`).join('')}</div><div class="quest-all-complete">${svgIcon('check')}세 가지 핵심 기능의 정상 작동 여부 확인</div>`;
 case 'feedback':return `<div class="feedback-story ${gapStep===0?'feedback-stage-one':'feedback-stage-two'}"><div class="feedback-half feedback-positive-pane"><div class="feedback-speaker-heading">${feedbackSpeaker('positive')}<div><span>이용자 의견</span><h3>긍정 의견</h3></div></div><div class="feedback-speech positive-speech">“사이트 안에서<br>팀원 탐색과 채팅이 가능해요.”</div><div class="positive-keywords"><span>협업 온도</span><span>상세한 프로필 선택 항목</span></div></div><div class="feedback-half feedback-problem-pane"><div class="feedback-speaker-heading">${feedbackSpeaker('concern')}<div><span>이용자 의견 · 추가 대응</span><h3>불편 사항과 대응 필요</h3></div></div><div class="feedback-problem issue-profile"><span>프로필 이용 흐름</span><h4>프로필 작성·저장 흐름 불편</h4><i class="issue-connector"></i></div><div class="feedback-problem issue-conflict"><span>학생 간 갈등</span><h4>갈등 대응 필요</h4><i class="issue-connector"></i></div></div><div class="feedback-half feedback-actions-pane"><div class="feedback-speaker-heading"><div class="improvement-emblem">${svgIcon('check')}</div><div><span>피드백 반영</span><h3>우리가 한 개선</h3></div></div><div class="feedback-action"><span>프로필 이용 흐름 개선</span><h4>첫 접속 시 프로필 작성 팝업</h4><h4>저장 후 자동 화면 전환</h4></div><div class="feedback-action"><span>학생 간 갈등 대응</span><h4>개인 차단 기능 추가</h4></div></div></div>${gapStep===0?'<div class="feedback-next-hint">다음 · 사용자 의견과 개선사항 연결</div>':'<div class="feedback-followup"><b>지속 검증</b><span>AI 추천 정확도 · 필수 작성 항목 관련 의견</span></div>'}`;
